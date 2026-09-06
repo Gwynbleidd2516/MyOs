@@ -47,7 +47,8 @@ void terminal_putchar(char c)
 {
 	if (c == '\n')
 	{
-		terminal_row++;
+		if (++terminal_row == VGA_HEIGHT)
+			terminal_row = 0;
 		terminal_column = 0;
 		terminal_putentryat(' ', terminal_color, terminal_column, terminal_row);
 		return;
