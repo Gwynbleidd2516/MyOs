@@ -45,6 +45,15 @@ void terminal_putentryat(unsigned char c, uint8_t color, size_t x, size_t y)
 
 void terminal_putchar(char c)
 {
+	if (c == '\t')
+	{
+		for (char i = 0; i < 4; i++)
+		{
+			terminal_putchar(' ');
+		}
+		return;
+	}
+
 	if (c == '\n')
 	{
 		if (++terminal_row == VGA_HEIGHT)
