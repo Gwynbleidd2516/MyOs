@@ -8,7 +8,7 @@ mkdir -p isodir/boot/grub
 
 cp $SYSROOT/boot/myos.kernel isodir/boot/myos.kernel
 cat > isodir/boot/grub/grub.cfg << EOF
-menuentry "myos (made by Nikita Vyaznikov)" {
+menuentry "MyOs (made by Nikita Vyaznikov)" {
 	multiboot /boot/myos.kernel
 }
 EOF
