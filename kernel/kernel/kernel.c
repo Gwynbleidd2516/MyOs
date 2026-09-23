@@ -1,8 +1,11 @@
 #include <stdio.h>
 #include <kernel/tty.h>
+#include "kernel/gdt.h"
 
 void kernel_main(void)
 {
+	gdt_install();
+	
 	int a = 5;
 	float b = 3.140654480465844719489;
 	terminal_initialize();
