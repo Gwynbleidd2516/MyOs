@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <kernel/tty.h>
-#include "kernel/gdt.h"
+#include <kernel/gdt.h>
+#include <kernel/paging32.h>
 
 void kernel_main(void)
 {
 	gdt_install();
-	
+	paging_init();
+
 	int a = 5;
 	float b = 3.140654480465844719489;
 	terminal_initialize();
