@@ -27,9 +27,15 @@ CPPFLAGS:=$(CPPFLAGS) $(KERNEL_ARCH_CPPFLAGS)
 LDFLAGS:=$(LDFLAGS) $(KERNEL_ARCH_LDFLAGS)
 LIBS:=$(LIBS) $(KERNEL_ARCH_LIBS)
 
-KERNEL_OBJS=\
-$(KERNEL_ARCH_OBJS) \
-kernel/kernel.o \
+ifeq ($(TEST_NAME),)
+	KERNEL_OBJS=\
+	$(KERNEL_ARCH_OBJS) \
+	kernel/kernel.o
+else 
+	KERNEL_OBJS=\
+	$(KERNEL_ARCH_OBJS) \
+	../tests/$(TEST_NAME)/kernel.o 
+endif
 
 OBJS=\
 $(ARCHDIR)/crti.o \
