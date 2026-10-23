@@ -3,11 +3,6 @@
 #include "isr.h"
 #include <stdlib.h>
 
-__attribute__((interrupt, force_align_arg_pointer)) void __temp(struct interrupt_frame *frame)
-{
-    abort();
-}
-
 void set_idt32_offset(struct InterruptDescriptor32 *id32, uint32_t offset, uint16_t selector)
 {
     id32->offset_low = (uint16_t)(offset & 0xFFFF);
@@ -17,7 +12,7 @@ void set_idt32_offset(struct InterruptDescriptor32 *id32, uint32_t offset, uint1
 
 void idt32_set_entries()
 {
-    set_idt32_offset(&idt[0], (uint32_t)__temp, 1);
+    set_idt32_offset(&idt[0], (uint32_t)__div_error, 1);
     idt[0].gateType = 0xE;
     idt[0].dpl = 0;
     idt[0].p = 1;
