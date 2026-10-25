@@ -12,10 +12,16 @@ void set_idt32_offset(struct InterruptDescriptor32 *id32, uint32_t offset, uint1
 
 void idt32_set_entries()
 {
-    set_idt32_offset(&idt[0], (uint32_t)__div_error, 1);
-    idt[0].gateType = 0xE;
-    idt[0].dpl = 0;
-    idt[0].p = 1;
+    void set_entry(int index, uint32_t offset)
+    {
+        set_idt32_offset(&idt[index], offset, 1);
+        idt[index].gateType = 0xE;
+        idt[index].dpl = 0;
+        idt[index].p = 1;
+    }
+
+    set_entry(0, (uint32_t)__div_error);
+    set_entry(2, (uint32_t)__nmi);
 }
 
 void idt32_install()
